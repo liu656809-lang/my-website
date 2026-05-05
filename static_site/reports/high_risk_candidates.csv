@@ -1,0 +1,4 @@
+﻿event_id,sample_id,hpv_type,chrom,position,gene,region_cn,supporting_reads,expression_log2fc,methylation_delta,atac_delta,h3k27ac_delta,risk_level,score
+E003,S03,HPV16,chr5,1295228,TERT,启动子附近,51,3.1,-0.22,0.8,0.88,高风险,95.0
+E001,S01,HPV16,chr1,209839112,MIR205HG,增强子附近,42,2.65,-0.31,0.72,0.81,高风险,91.2
+E002,S02,HPV18,chr3,93567210,PROS1,启动子附近,37,-1.92,0.28,-0.36,-0.44,中高风险,76.2

@@ -1,0 +1,621 @@
+
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BCL11B 详情</title>
+  <style>
+    :root {
+      --bg: #d9e7f4;
+      --bg2: #c6d8ea;
+      --panel: #ffffff;
+      --panel2: #eef6fc;
+      --line: #b8cce0;
+      --text: #212b32;
+      --muted: #506778;
+      --green: #005eb8;
+      --green2: #0087c7;
+      --lime: #00a499;
+      --orange: #ffb81c;
+      --red: #d5281b;
+      --blue: #003f7d;
+      --purple: #4b5fd5;
+      --soft-green: #d8eef8;
+      --soft-blue: #d9ecfb;
+      --soft-red: #f8dddb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(180deg, rgba(0,94,184,.22), transparent 260px),
+        radial-gradient(circle at 88% 0%, rgba(0,135,199,.18), transparent 300px),
+        var(--bg);
+      min-height: 100vh;
+    }
+    a { color: var(--green); text-decoration: none; }
+    .shell { display: grid; grid-template-columns: 286px 1fr; min-height: 100vh; }
+    aside {
+      border-right: 1px solid var(--line);
+      background: linear-gradient(180deg, #062f5f, #084f87);
+      padding: 22px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      padding: 14px 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0b5fa5, #063b73);
+      border-color: rgba(255,255,255,.18);
+      margin-bottom: 16px;
+    }
+    .brand h1 { margin: 0 0 8px; font-size: 21px; line-height: 1.25; color: #ffffff; }
+    .brand p { margin: 0; color: #d7ecff; font-size: 13px; line-height: 1.6; }
+    .nav a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 9px;
+      align-items: center;
+      color: #eff8ff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 5px 0;
+      border: 1px solid transparent;
+      font-size: 14px;
+    }
+    .nav a:hover, .nav a.active {
+      background: rgba(255,255,255,.14);
+      border-color: rgba(255,255,255,.20);
+    }
+    .nav i {
+      width: 24px;
+      height: 24px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,.16);
+      color: #d8f1ff;
+      font-style: normal;
+      font-size: 13px;
+    }
+    main { padding: 24px; max-width: 1520px; width: 100%; }
+    .hero {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      background: linear-gradient(135deg, #064f9e, #0087c7 62%, #00a6d6);
+      color: #ffffff;
+      box-shadow: 0 16px 38px rgba(16, 70, 117, .22);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--green), var(--green2), transparent);
+      animation: scan 3s linear infinite;
+    }
+    @keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+    .hero h2 { margin: 0 0 8px; font-size: 28px; color: #ffffff; }
+    .hero p { margin: 0; max-width: 980px; color: #e0f3ff; line-height: 1.75; }
+    .grid { display: grid; gap: 16px; }
+    .cards { grid-template-columns: repeat(4, minmax(160px, 1fr)); margin-bottom: 18px; }
+    .two { grid-template-columns: minmax(0, 1.12fr) minmax(360px, .88fr); }
+    .three { grid-template-columns: repeat(3, 1fr); }
+    .card, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(24, 75, 76, .12);
+    }
+    .card { padding: 16px; }
+    .card .label { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+    .card .value { font-size: 30px; font-weight: 800; letter-spacing: 0; }
+    .card .hint { color: var(--muted); font-size: 12px; margin-top: 5px; }
+    .panel { padding: 18px; margin-bottom: 18px; }
+    .panel h3 { margin: 0 0 14px; font-size: 18px; }
+    .panel h4 { margin: 0 0 12px; font-size: 15px; color: var(--green); }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .step {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      min-height: 130px;
+    }
+    .step .num { color: var(--green); font-weight: 800; margin-bottom: 8px; }
+    .step b { display: block; margin-bottom: 8px; }
+    .step span { color: var(--muted); line-height: 1.65; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 8px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { color: #153a5b; font-weight: 700; background: #d7e8f6; }
+    .pill {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .risk-high { color: #8b1a1a; background: var(--soft-red); border: 1px solid #f4b7b3; }
+    .risk-mid-high { color: #6d4900; background: #fff4d6; border: 1px solid #ffe09a; }
+    .risk-mid { color: #4c6500; background: #f0f8db; border: 1px solid #d3ed97; }
+    .risk-low { color: #064f9e; background: var(--soft-green); border: 1px solid #a9cae6; }
+    .bar {
+      height: 10px;
+      background: #cbd9e6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--lime));
+      border-radius: inherit;
+      transition: width .7s ease;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      margin: 9px 0;
+      font-size: 13px;
+    }
+    .scorebar {
+      display: inline-block;
+      width: 110px;
+      height: 9px;
+      background: #cbd9e6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+    .scorebar span { display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--orange), var(--red)); }
+    .btn, button {
+      border: 1px solid #0d8b4a;
+      background: linear-gradient(135deg, var(--green), var(--green2));
+      color: #ffffff;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 10px 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .btn.secondary, button.secondary { color: var(--green); background: #ffffff; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    input, select {
+      width: 100%;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 11px;
+      outline: none;
+    }
+    label { display: block; color: var(--muted); margin-bottom: 6px; font-size: 13px; }
+    .filters { display: grid; grid-template-columns: 1fr 1fr 1.3fr auto; gap: 12px; align-items: end; }
+    .module-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .module-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--panel2);
+      min-height: 132px;
+    }
+    .module-card strong { display: block; margin-bottom: 8px; }
+    .module-card p { margin: 0; color: var(--muted); line-height: 1.6; font-size: 13px; }
+    .dropzone {
+      border: 1px dashed #5b9fd5;
+      border-radius: 16px;
+      padding: 24px;
+      background: var(--soft-green);
+      text-align: center;
+    }
+    .file-list { display: grid; gap: 9px; margin-top: 13px; }
+    .file-item {
+      display: grid;
+      grid-template-columns: 1fr 110px 70px;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    .timeline { display: grid; gap: 10px; }
+    .log {
+      min-height: 190px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #eaf3fb;
+      border: 1px solid var(--line);
+      color: #21473d;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      overflow: auto;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      display: inline-block;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      margin-right: 6px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 50% { opacity: .45; transform: scale(.8); } }
+    .matrix {
+      display: grid;
+      grid-template-columns: 130px repeat(5, 1fr);
+      gap: 6px;
+      align-items: stretch;
+      font-size: 12px;
+    }
+    .cell {
+      border-radius: 8px;
+      padding: 9px 7px;
+      background: #e6f0f8;
+      text-align: center;
+    }
+    .heat1 { background: #dcebf6; }
+    .heat2 { background: #a9d3ef; }
+    .heat3 { background: #ffe08a; }
+    .heat4 { background: #f6aaa3; color: #5d120f; }
+    .scatter {
+      height: 340px;
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background:
+        linear-gradient(rgba(164,214,196,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(164,214,196,.08) 1px, transparent 1px),
+        #f7fbff;
+      background-size: 34px 34px;
+      overflow: hidden;
+    }
+    .dot {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--green);
+      box-shadow: 0 0 14px rgba(34,229,142,.72);
+    }
+    .dot.high { background: var(--red); box-shadow: 0 0 14px rgba(255,91,110,.72); }
+    .dot.mid { background: var(--orange); box-shadow: 0 0 14px rgba(255,176,32,.72); }
+    .tooltip-note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+    .range-row { display: grid; grid-template-columns: 145px 1fr 42px; gap: 10px; align-items: center; margin: 10px 0; }
+    input[type="range"] { accent-color: var(--green); padding: 0; }
+    .checklist { display: grid; gap: 10px; }
+    .check { display: grid; grid-template-columns: 26px 1fr; gap: 9px; align-items: start; padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+    .check span:first-child { color: var(--green); font-weight: 900; }
+    .viz-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .viz-tile {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--panel2);
+      min-height: 118px;
+    }
+    .viz-tile .big { font-size: 28px; font-weight: 900; color: var(--green); margin: 5px 0; }
+    .viz-tile .mini { height: 42px; display: flex; align-items: end; gap: 4px; margin-top: 10px; }
+    .viz-tile .mini span { flex: 1; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, var(--green2), var(--green)); min-height: 6px; }
+    .ring {
+      --p: 70;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: conic-gradient(var(--green) calc(var(--p) * 1%), #bdcfe2 0);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+    }
+    .ring:after {
+      content: attr(data-label);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #f6fbfa;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      font-weight: 900;
+      font-size: 18px;
+    }
+    .track {
+      height: 70px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background:
+        linear-gradient(90deg, transparent 0 8%, rgba(0,111,78,.16) 8% 18%, transparent 18% 32%, rgba(0,139,139,.18) 32% 47%, transparent 47% 64%, rgba(0,94,184,.14) 64% 80%, transparent 80% 100%),
+        #f7fbff;
+      position: relative;
+      overflow: hidden;
+    }
+    .track-dot {
+      position: absolute;
+      top: 28px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 5px rgba(213,40,27,.10);
+    }
+    .pipeline-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .pipeline-node {
+      text-align: center;
+      padding: 12px 8px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f8fbfb;
+      position: relative;
+    }
+    .pipeline-node b { display: block; color: var(--green); font-size: 18px; margin-bottom: 5px; }
+    .badge-line { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge-line span {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--soft-green);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 12px;
+      border: 1px solid #a9cae6;
+    }
+    .lab-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .lab-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel2);
+      padding: 14px;
+      text-align: center;
+      min-height: 118px;
+    }
+    .lab-card .icon { font-size: 24px; margin-bottom: 8px; color: var(--green); }
+    .donut-row { display: flex; justify-content: space-around; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .compact-table td, .compact-table th { padding: 8px 7px; }
+    @media (max-width: 1120px) {
+      .shell { grid-template-columns: 1fr; }
+      aside { position: relative; height: auto; }
+      .cards, .two, .three, .flow, .module-grid, .filters, .viz-grid, .pipeline-strip, .lab-grid { grid-template-columns: 1fr; }
+      main { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand">
+      <h1>HPV Integration<br>Scoring Platform</h1>
+      <p><span class="status-dot"></span>绿色主题演示版，用虚拟数据展示八大分析板块。</p>
+    </div>
+    <nav class="nav">
+      <a class="" href="../../index.html"><i>0</i>总览仪表盘</a>
+      
+      <a class="" href="../../module/upload/index.html"><i>1</i>数据上传</a>
+      
+      <a class="" href="../../module/qc/index.html"><i>2</i>数据质控</a>
+      
+      <a class="" href="../../module/integration/index.html"><i>3</i>HPV 整合检测</a>
+      
+      <a class="" href="../../module/annotation/index.html"><i>4</i>位点注释</a>
+      
+      <a class="" href="../../module/multiomics/index.html"><i>5</i>多组学整合</a>
+      
+      <a class="active" href="../../module/scoring/index.html"><i>6</i>智能评分</a>
+      
+      <a class="" href="../../module/visualization/index.html"><i>7</i>可视化展示</a>
+      
+      <a class="" href="../../module/validation/index.html"><i>8</i>数据与实验验证</a>
+      
+    </nav>
+  </aside>
+  <main>
+    
+<section class="hero">
+  <h2>E023：BCL11B 整合事件详情</h2>
+  <p>HPV16 插入 chr21:62123313，综合评分 35.1 分，风险等级：低风险。</p>
+</section>
+<section class="grid two">
+  <div class="panel">
+    <h3>基础信息</h3>
+    <table>
+      <tr><th>样本编号</th><td>S23</td></tr>
+      <tr><th>HPV 类型</th><td>HPV16</td></tr>
+      <tr><th>插入位置</th><td>chr21:62123313</td></tr>
+      <tr><th>候选基因</th><td>BCL11B</td></tr>
+      <tr><th>位点区域</th><td>增强子附近</td></tr>
+      <tr><th>距离 TSS</th><td>48376 bp</td></tr>
+      <tr><th>支持 reads</th><td>32 条</td></tr>
+      <tr><th>临床分期</th><td>I</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h3>平台为什么认为它重要</h3>
+    <div class="checklist">
+      
+      <div class="check"><span>✓</span><div>断点有 32 条 reads 支持，检测可信度较高。</div></div>
+      
+      <div class="check"><span>✓</span><div>位点位于增强子附近，更可能扰动基因开关。</div></div>
+      
+    </div>
+  </div>
+</section>
+<section class="grid two">
+  <div class="panel">
+    <h3>评分拆解</h3>
+    
+    <div class="bar-row"><span>检测可信度</span><div class="bar"><span data-bar="71.0"></span></div><span>10.7</span></div>
+    
+    <div class="bar-row"><span>基因组位置</span><div class="bar"><span data-bar="93.0"></span></div><span>14.0</span></div>
+    
+    <div class="bar-row"><span>表达影响</span><div class="bar"><span data-bar="6.0"></span></div><span>1.2</span></div>
+    
+    <div class="bar-row"><span>表观遗传影响</span><div class="bar"><span data-bar="27.0"></span></div><span>4.1</span></div>
+    
+    <div class="bar-row"><span>癌症知识证据</span><div class="bar"><span data-bar="0.0"></span></div><span>0</span></div>
+    
+    <div class="bar-row"><span>临床相关性</span><div class="bar"><span data-bar="20.0"></span></div><span>2.0</span></div>
+    
+    <div class="bar-row"><span>单细胞证据</span><div class="bar"><span data-bar="31.0"></span></div><span>3.1</span></div>
+    
+  </div>
+  <div class="panel">
+    <h3>多组学证据</h3>
+    <table>
+      <tr><th>表达 log2FC</th><td>0.39</td></tr>
+      <tr><th>表达 P 值</th><td>0.1791</td></tr>
+      <tr><th>甲基化变化</th><td>-0.06</td></tr>
+      <tr><th>ATAC 变化</th><td>0.25</td></tr>
+      <tr><th>H3K27ac 变化</th><td>0.3</td></tr>
+      <tr><th>恶性细胞状态</th><td>0.27</td></tr>
+      <tr><th>免疫逃逸状态</th><td>0.36</td></tr>
+    </table>
+  </div>
+</section>
+<section class="panel">
+  <h3>推荐实验验证</h3>
+  <table>
+    <tr><th>实验</th><th>目的</th></tr>
+    <tr><td>qPCR</td><td>验证 BCL11B 在携带整合事件样本中是否表达异常。</td></tr>
+    <tr><td>siRNA/shRNA</td><td>敲低 BCL11B，观察肿瘤细胞功能是否下降。</td></tr>
+    <tr><td>CCK-8 / 克隆形成</td><td>检测细胞增殖。</td></tr>
+    <tr><td>Transwell / 划痕</td><td>检测迁移和侵袭。</td></tr>
+    <tr><td>双荧光素酶</td><td>验证启动子/增强子区域是否调控目标基因。</td></tr>
+  </table>
+  <div class="actions"><a class="btn secondary" href="../../index.html">返回首页</a></div>
+</section>
+
+  </main>
+</div>
+<script>
+function addLog(id, line) {
+  const box = document.getElementById(id);
+  if (!box) return;
+  const now = new Date().toLocaleTimeString();
+  box.innerHTML += `<div>[${now}] ${line}</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+function animateBars(scope=document) {
+  scope.querySelectorAll("[data-bar]").forEach(el => {
+    const target = el.dataset.bar || "0";
+    el.style.width = "0%";
+    setTimeout(() => { el.style.width = target + "%"; }, 80);
+  });
+}
+function runPipeline(button, steps, logId) {
+  if (button) button.disabled = true;
+  const lines = [
+    "读取虚拟样本清单与多组学矩阵...",
+    "检查 FASTQ 质量、HPV reads 数量和样本配对关系...",
+    "扫描 split reads 与 discordant reads，定位 HPV-human 断点...",
+    "注释启动子、增强子、基因内部和整合热点...",
+    "合并 RNA-seq、甲基化、ATAC、H3K27ac 和单细胞证据...",
+    "计算 0-100 分风险评分，并生成候选基因优先级...",
+    "分析完成：报告和 CSV 可导出。"
+  ];
+  let i = 0;
+  const timer = setInterval(() => {
+    addLog(logId, lines[i]);
+    const step = document.getElementById(steps[i]);
+    if (step) {
+      step.querySelector(".bar span").style.width = "100%";
+      step.querySelector(".small").textContent = "已完成";
+    }
+    i++;
+    if (i >= lines.length) {
+      clearInterval(timer);
+      if (button) button.disabled = false;
+    }
+  }, 650);
+}
+function simulateUpload() {
+  const list = document.getElementById("fileList");
+  const files = [
+    ["tumor_wgs.fastq.gz", "WGS", "1.2 GB"],
+    ["tumor_rnaseq.tsv", "RNA-seq", "8 MB"],
+    ["methylation_matrix.tsv", "WGBS", "12 MB"],
+    ["atac_peaks.bed", "ATAC", "4 MB"],
+    ["h3k27ac_peaks.bed", "ChIP", "3 MB"],
+    ["clinical_info.xlsx", "临床", "180 KB"]
+  ];
+  if (!list) return;
+  list.innerHTML = "";
+  files.forEach((file, idx) => {
+    setTimeout(() => {
+      list.innerHTML += `<div class="file-item"><b>${file[0]}</b><span>${file[1]}</span><span>${file[2]}</span></div>`;
+      addLog("uploadLog", `已识别 ${file[1]} 数据：${file[0]}`);
+    }, idx * 260);
+  });
+}
+function bindWeightPreview() {
+  const scoreBox = document.getElementById("dynamicScore");
+  const ranges = document.querySelectorAll("[data-weight]");
+  if (!scoreBox || ranges.length === 0) return;
+  const components = JSON.parse(scoreBox.dataset.components);
+  const defaults = JSON.parse(scoreBox.dataset.defaults);
+  function update() {
+    let total = 0;
+    ranges.forEach(input => {
+      const key = input.dataset.weight;
+      const value = Number(input.value);
+      document.getElementById("weightValue-" + key).textContent = value;
+      total += components[key] / defaults[key] * value;
+    });
+    scoreBox.textContent = total.toFixed(1);
+    const bar = document.getElementById("dynamicScoreBar");
+    if (bar) bar.style.width = Math.min(total, 100) + "%";
+  }
+  ranges.forEach(input => input.addEventListener("input", update));
+  update();
+}
+function tickStatus() {
+  const live = document.getElementById("liveStatus");
+  if (!live) return;
+  Promise.resolve({json: () => Promise.resolve({message: '静态展示版已载入', time: new Date().toLocaleTimeString()})})
+    .then(res => res.json())
+    .then(data => {
+      live.textContent = data.message;
+      const stamp = document.getElementById("liveTime");
+      if (stamp) stamp.textContent = data.time;
+    });
+}
+document.addEventListener("DOMContentLoaded", () => {
+  animateBars();
+  bindWeightPreview();
+  tickStatus();
+  setInterval(tickStatus, 5000);
+});
+</script>
+</body>
+</html>
